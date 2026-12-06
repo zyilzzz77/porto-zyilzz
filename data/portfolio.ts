@@ -322,6 +322,17 @@ export const experiences: Experience[] = [
 
 export const certificates: Certificate[] = [
   {
+    slug: "network-architecture-fundamentals-coursera",
+    title: "Network Architecture Fundamentals",
+    issuer: "Cisco Learning and Certifications · Coursera",
+    issuedAt: "6 Desember 2026",
+    credential: "MUPPTXSP0BCP",
+    category: "Cloud",
+    image: "/certificates/network-architecture-fundamentals-coursera-preview.png",
+    file: "/certificates/network-architecture-fundamentals-coursera.pdf",
+    verifyUrl: "https://coursera.org/verify/MUPPTXSP0BCP",
+  },
+  {
     slug: "microsoft-elevate-skill-sprint",
     title:
       "Belajar Penerapan Data Science dengan Microsoft Fabric dan Membangun Aplikasi Gen AI dengan Microsoft Azure",
