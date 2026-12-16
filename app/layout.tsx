@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { AmbientSky } from "@/components/ui/ambient-sky";
 import { RouteTransition } from "@/components/ui/route-transition";
 import { personJsonLd, schemaIds } from "@/lib/schema";
+import { schoolJsonLd } from "@/lib/school";
 import { ogImage, siteName } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -29,6 +30,14 @@ const themeInitializationScript = `
   })();
 `;
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
+    { media: "(prefers-color-scheme: light)", color: "#faf7f0" },
+  ],
+  colorScheme: "dark light",
+};
+
 export function generateMetadata(): Metadata {
   const siteUrl = getSiteUrl();
 
@@ -46,6 +55,11 @@ export function generateMetadata(): Metadata {
     creator: "Haqqi AnnaZili",
     publisher: "Haqqi AnnaZili",
     category: "technology",
+    alternates: {
+      types: {
+        "text/plain": "/llms.txt",
+      },
+    },
     robots: {
       index: true,
       follow: true,
@@ -73,7 +87,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       title: "Haqqi AnnaZili | IT Support & Web Developer di Jakarta",
       description:
-        "IT support yang serba bisa, dengan pengalaman membangun produk web dan bereksperimen dengan AI.",
+        "IT support dan pengembang web di Jakarta yang menangani perangkat serta jaringan, sekaligus membangun produk web berbasis Next.js dan TypeScript.",
       type: "website",
       locale: "id_ID",
       url: siteUrl,
@@ -84,7 +98,7 @@ export function generateMetadata(): Metadata {
       card: "summary_large_image",
       title: "Haqqi AnnaZili | IT Support & Web Developer di Jakarta",
       description:
-        "IT support yang serba bisa, dengan pengalaman membangun produk web dan bereksperimen dengan AI.",
+        "IT support dan pengembang web di Jakarta yang menangani perangkat serta jaringan, sekaligus membangun produk web berbasis Next.js dan TypeScript.",
       images: [ogImage.url],
     },
     other: {
@@ -106,7 +120,7 @@ export default function RootLayout({
     "@id": websiteId,
     url: siteRoot,
     name: "Haqqi AnnaZili Portfolio",
-    alternateName: ["Portofolio Haqqi AnnaZili", "Haqqi AnnaZili"],
+    alternateName: ["Portofolio Haqqi AnnaZili"],
     description:
       "Portofolio pribadi Haqqi AnnaZili tentang pengembangan web, AI, proyek, sertifikat, dan perjalanan di SMKN 69 Jakarta.",
     inLanguage: "id-ID",
@@ -114,6 +128,9 @@ export default function RootLayout({
     publisher: { "@id": personId },
     about: { "@id": personId },
   };
+  // Node sekolah dipakai bersama agar rujukan `affiliation` pada Person
+  // selalu dapat diselesaikan di setiap halaman.
+  const school = schoolJsonLd();
 
   return (
     <html
@@ -132,7 +149,7 @@ export default function RootLayout({
         <Script id="theme-initialization" strategy="beforeInteractive">
           {themeInitializationScript}
         </Script>
-        <JsonLd data={[personJsonLd(), websiteJsonLd]} />
+        <JsonLd data={[personJsonLd(), websiteJsonLd, school]} />
         <AmbientSky />
         <div className="site-shell">
           <SiteHeader />

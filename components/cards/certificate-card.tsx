@@ -6,6 +6,9 @@ export function CertificateCard({
   certificate: Certificate;
 }) {
   const destination = certificate.verifyUrl ?? certificate.file ?? certificate.image;
+  const destinationLabel = certificate.verifyUrl
+    ? "Verifikasi kredensial"
+    : "Buka berkas sertifikat";
 
   return (
     <article className="card" data-scroll-reveal>
@@ -14,9 +17,9 @@ export function CertificateCard({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={certificate.image}
-          alt={`Sertifikat ${certificate.title} milik Haqqi AnnaZili`}
-          width={1000}
-          height={707}
+          alt={`Pratinjau sertifikat ${certificate.title} dari ${certificate.issuer}`}
+          width={1200}
+          height={849}
           loading="lazy"
           decoding="async"
           className="certificate-image"
@@ -41,9 +44,10 @@ export function CertificateCard({
             target="_blank"
             rel="noreferrer"
             className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--soft)] hover:text-[var(--text)]"
-            aria-label={`Buka sertifikat ${certificate.title}`}
+            aria-label={`${destinationLabel} ${certificate.title}`}
           >
-            Lihat <span className="sr-only">sertifikat {certificate.title}</span>{" "}
+            {destinationLabel}{" "}
+            <span className="sr-only">{certificate.title}</span>{" "}
             <span aria-hidden="true">↗</span>
           </a>
         </div>

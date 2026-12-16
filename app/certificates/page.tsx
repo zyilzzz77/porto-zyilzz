@@ -4,13 +4,19 @@ import { CertificateGallery } from "@/components/certificates/certificate-galler
 import { JsonLd } from "@/components/seo/json-ld";
 import { certificates } from "@/data/portfolio";
 import { getContentUpdatedAt } from "@/lib/content-meta";
+import { credentialJsonLd } from "@/lib/schema";
 import { pageOpenGraph, pageTwitter } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 
+const verifiedCount = certificates.filter(
+  (certificate) => certificate.verifyUrl,
+).length;
+
+const certificatesDescription = `${certificates.length} sertifikat pelatihan Haqqi AnnaZili di bidang AI, data, cloud, jaringan, dan desain, dari Dicoding, Google, Cisco, Microsoft, dan Komdigi.`;
+
 export const metadata: Metadata = {
   title: "Sertifikat AI, Cloud & Pemrograman",
-  description:
-    "Kumpulan sertifikat pelatihan Haqqi AnnaZili di bidang AI, data, cloud, dan pemrograman, dari Dicoding, Microsoft Elevate, dan lembaga lainnya.",
+  description: certificatesDescription,
   alternates: {
     canonical: "/certificates",
   },
@@ -71,26 +77,7 @@ export default function CertificatesPage() {
       itemListElement: certificates.map((certificate, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        item: {
-          "@type": "EducationalOccupationalCredential",
-          "@id": `${pageUrl}#${certificate.slug}`,
-          name: certificate.title,
-          description: `${certificate.title} dari ${certificate.issuer}, diterbitkan ${certificate.issuedAt}.`,
-          ...(certificate.credential
-            ? {
-                identifier: {
-                  "@type": "PropertyValue",
-                  propertyID: "Credential ID",
-                  value: certificate.credential,
-                },
-              }
-            : {}),
-          ...(certificate.verifyUrl ? { url: certificate.verifyUrl } : {}),
-          recognizedBy: {
-            "@type": "Organization",
-            name: certificate.issuer,
-          },
-        },
+        item: { "@id": credentialJsonLd(certificate)["@id"] },
       })),
     },
   };
@@ -107,9 +94,11 @@ export default function CertificatesPage() {
             Sertifikat dan pelatihan yang telah saya selesaikan.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
-            {certificates.length} kredensial dari Dicoding, Microsoft Elevate,
-            dan lembaga lainnya. Tautan verifikasi hanya dicantumkan apabila
-            penerbit menyediakannya secara resmi.
+            {certificates.length} kredensial dari berbagai penerbit, termasuk
+            Dicoding, Google, Cisco, Microsoft, Kemenpora, BKPM, dan Komdigi.{" "}
+            {verifiedCount} kredensial dilengkapi tautan verifikasi resmi
+            penerbit, sedangkan {certificates.length - verifiedCount} lainnya
+            tersedia sebagai berkas sertifikat.
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-[var(--muted)]">
             Penerapan materi pelatihan dapat dilihat pada{" "}

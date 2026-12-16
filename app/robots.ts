@@ -9,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: ["/cdn-cgi/"],
       },
       {
         userAgent: [
@@ -20,9 +21,9 @@ export default function robots(): MetadataRoute.Robots {
           "ClaudeBot",
           "PerplexityBot",
           "Perplexity-User",
-          "Googlebot",
           "Google-Extended",
           "Google-CloudVertexBot",
+          "Bingbot",
           "Applebot",
           "Applebot-Extended",
           "CCBot",
@@ -32,6 +33,6 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: new URL("/sitemap.xml", siteUrl).toString(),
-    host: siteUrl.origin,
+    host: siteUrl.host,
   };
 }

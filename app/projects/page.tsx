@@ -7,7 +7,7 @@ import { getContentUpdatedAt } from "@/lib/content-meta";
 import { pageOpenGraph, pageTwitter } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 
-const projectsDescription = `${projects.length} proyek web dan lab server Haqqi AnnaZili, meliputi media pembelajaran, payment gateway QRIS, layanan email sementara, dan konfigurasi Debian di VirtualBox.`;
+const projectsDescription = `${projects.length} proyek web dan lab server Haqqi AnnaZili, meliputi media pembelajaran, payment gateway QRIS, layanan email sementara, dan konfigurasi web server Debian.`;
 
 export const metadata: Metadata = {
   title: "Proyek Web & Lab Server",
@@ -70,9 +70,15 @@ export default function ProjectsPage() {
       itemListElement: projects.map((project, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: project.title,
-        description: project.description,
-        ...(project.href ? { url: project.href } : {}),
+        item: {
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.description,
+          ...(project.href ? { url: project.href } : {}),
+          creator: {
+            "@id": new URL("/#person", siteUrl).toString(),
+          },
+        },
       })),
     },
   };
@@ -92,6 +98,8 @@ export default function ProjectsPage() {
             Kumpulan {projects.length} proyek untuk pembelajaran sejarah,
             pembayaran, sekolah, email sekali pakai, arsip media, pemrosesan
             konten, dan praktik konfigurasi web server Debian di VirtualBox.
+            Seluruh proyek pada halaman ini dirancang dan dibangun oleh Haqqi
+            AnnaZili.
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-[var(--muted)]">
             Ular Tangga Sejarah, exisel.web.id, mailtemps.space, dan Jejak
@@ -121,6 +129,13 @@ export default function ProjectsPage() {
               className="font-semibold text-[var(--soft)] hover:text-[var(--text)]"
             >
               hubungi saya
+            </Link>
+            . Dokumentasi foto kegiatan dan hasil penyuntingan tersedia di{" "}
+            <Link
+              href="/creative"
+              className="font-semibold text-[var(--soft)] hover:text-[var(--text)]"
+            >
+              halaman kreatif
             </Link>
             .
           </p>

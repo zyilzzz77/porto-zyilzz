@@ -93,7 +93,7 @@ export default function ExperiencePage() {
           <div>
             <p className="eyebrow">Perjalanan / Belajar sambil membangun</p>
             <h1 className="mt-5 max-w-3xl text-balance text-5xl font-semibold tracking-[-0.055em] sm:text-7xl">
-              Perjalanan belajar yang masih berlangsung.
+              Perjalanan pendidikan SIJA di SMKN 69 Jakarta.
             </h1>
           </div>
 

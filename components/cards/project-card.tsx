@@ -26,7 +26,7 @@ export function ProjectCard({ project, index = 0 }: ProjectCardProps) {
         {project.image ? (
           <img
             src={project.image}
-            alt={`Tangkapan layar ${project.title}: ${project.category}`}
+            alt={`Pratinjau ${project.title}`}
             width={1600}
             height={900}
             loading="lazy"

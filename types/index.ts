@@ -30,7 +30,7 @@ export type Certificate = {
   issuer: string;
   issuedAt: string;
   credential?: string;
-  category: "AI & Data" | "Cloud" | "Programming";
+  category: "AI & Data" | "Cloud" | "Programming" | "Jaringan" | "Desain";
   image: string;
   file?: string;
   verifyUrl?: string;

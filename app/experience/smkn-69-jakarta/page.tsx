@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
-import { profile } from "@/data/portfolio";
 import { getContentUpdatedAt } from "@/lib/content-meta";
+import {
+  accreditationPage,
+  mapsUrl,
+  officialProfile,
+  officialWebsite,
+  schoolAddress,
+  sijaProfile,
+} from "@/lib/school";
 import { pageOpenGraph, pageTwitter } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -45,14 +52,6 @@ export const metadata: Metadata = {
   }),
 };
 
-const officialWebsite = "https://www.smkn69jkt.sch.id/";
-const officialProfile = "https://www.smkn69jkt.sch.id/profil";
-const sijaProfile =
-  "https://www.smkn69jkt.sch.id/sistem-informasi-jaringan-dan-aplikasi";
-const mapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=-6.2065161,106.9260421";
-const schoolAddress =
-  "Jl. KRT. Radjiman Widyodiningrat No. 32, Jatinegara, Cakung, Jakarta Timur 13930";
 const schoolFaqs = [
   {
     question: "Apa itu SMKN 69 Jakarta?",
@@ -82,45 +81,6 @@ export default function Smkn69JakartaPage() {
     siteUrl,
   ).toString();
   const schoolId = `${pageUrl}#school`;
-  const schoolJsonLd = {
-    "@context": "https://schema.org",
-    "@type": ["EducationalOrganization", "School"],
-    "@id": schoolId,
-    name: "SMK Negeri 69 Jakarta",
-    alternateName: [
-      "SMKN 69 Jakarta",
-      "SMK N 69 Jakarta",
-      "SMK 69 Jakarta",
-      "SMKN 69",
-    ],
-    url: officialWebsite,
-    sameAs: [officialProfile, sijaProfile, mapsUrl],
-    identifier: {
-      "@type": "PropertyValue",
-      propertyID: "NPSN",
-      value: "69992321",
-    },
-    foundingDate: "2019",
-    image: new URL(
-      "/school/smkn-69-jakarta-campus.webp",
-      siteUrl,
-    ).toString(),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress:
-        "Jl. KRT. Radjiman Widyodiningrat No. 32, Jatinegara, Cakung",
-      addressLocality: "Jakarta Timur",
-      addressRegion: "DKI Jakarta",
-      postalCode: "13930",
-      addressCountry: "ID",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: -6.2065161,
-      longitude: 106.9260421,
-    },
-    hasMap: mapsUrl,
-  };
   const pageJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -141,10 +101,7 @@ export default function Smkn69JakartaPage() {
       "@id": schoolId,
     },
     author: {
-      "@type": "Person",
       "@id": new URL("/#person", siteUrl).toString(),
-      name: profile.name,
-      url: siteUrl.toString(),
     },
   };
   const breadcrumbJsonLd = {
@@ -175,6 +132,13 @@ export default function Smkn69JakartaPage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": `${pageUrl}#faq`,
+    url: pageUrl,
+    name: "Pertanyaan umum tentang SMKN 69 Jakarta",
+    inLanguage: "id-ID",
+    dateModified: getContentUpdatedAt().toISOString(),
+    isPartOf: {
+      "@id": new URL("/#website", siteUrl).toString(),
+    },
     mainEntity: schoolFaqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -187,9 +151,7 @@ export default function Smkn69JakartaPage() {
 
   return (
     <section className="school-page section-pad pt-28 sm:pt-36">
-      <JsonLd
-        data={[schoolJsonLd, pageJsonLd, breadcrumbJsonLd, faqJsonLd]}
-      />
+      <JsonLd data={[pageJsonLd, breadcrumbJsonLd, faqJsonLd]} />
       <div className="content-wrap">
         <Link
           href="/experience"
@@ -206,7 +168,7 @@ export default function Smkn69JakartaPage() {
                 {/* Static local asset avoids image optimization proxy issues. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/logos/smkn-69-jakarta.png"
+                  src="/logos/smkn-69-jakarta.webp"
                   alt="Logo SMK Negeri 69 Jakarta"
                   width={92}
                   height={116}
@@ -261,9 +223,9 @@ export default function Smkn69JakartaPage() {
             <img
               src="/school/smkn-69-jakarta-campus.webp"
               alt="Area gedung dan lapangan SMK Negeri 69 Jakarta"
-              width={1600}
-              height={2130}
-              loading="lazy"
+              width={1200}
+              height={1598}
+              fetchPriority="high"
               decoding="async"
             />
             <figcaption>
@@ -385,6 +347,38 @@ export default function Smkn69JakartaPage() {
           <a href={sijaProfile} target="_blank" rel="noreferrer">
             Konsentrasi SIJA ↗
           </a>
+          <a href={accreditationPage} target="_blank" rel="noreferrer">
+            Halaman akreditasi ↗
+          </a>
+        </div>
+
+        <div className="school-personal-story" data-scroll-reveal>
+          <div>
+            <p className="eyebrow">Konteks lain</p>
+            <h2 className="mt-4 max-w-2xl text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">
+              Dokumentasi dan kontak.
+            </h2>
+          </div>
+          <div>
+            <p className="leading-8 text-[var(--muted)]">
+              Profil sekolah ini melengkapi halaman perjalanan belajar saya.
+              Karya visual dari lingkungan sekolah tersedia di{" "}
+              <Link
+                href="/creative"
+                className="font-semibold text-[var(--soft)] hover:text-[var(--text)]"
+              >
+                halaman kreatif
+              </Link>
+              , sedangkan diskusi kerja sama dapat dilakukan melalui{" "}
+              <Link
+                href="/contact"
+                className="font-semibold text-[var(--soft)] hover:text-[var(--text)]"
+              >
+                halaman kontak
+              </Link>
+              .
+            </p>
+          </div>
         </div>
       </div>
     </section>

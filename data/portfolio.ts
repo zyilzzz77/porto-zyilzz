@@ -18,6 +18,7 @@ export const profile = {
     handle: "@zyilzzz77",
     url: "https://github.com/zyilzzz77",
   },
+  bio: "Haqqi AnnaZili adalah tenaga IT support dan pengembang web di Jakarta, Indonesia. Ia menempuh konsentrasi keahlian SIJA (Sistem Informasi Jaringan dan Aplikasi) di SMK Negeri 69 Jakarta sejak 2025 dan membangun produk web berbasis Next.js serta TypeScript, dengan fokus pada dukungan teknis perangkat, jaringan komputer, dan pengembangan aplikasi web.",
 };
 
 export const hardSkills = [
@@ -154,7 +155,7 @@ export const projects: Project[] = [
       "Kuis Sejarah",
       "Dadu Real-Time",
     ],
-    image: "/projects/ular-tangga-sejarah-jepang.png",
+    image: "/projects/ular-tangga-sejarah-jepang.webp",
     href: "https://ulartanggapenjajahanjepanghusanzili.vercel.app/",
   },
   {
@@ -165,7 +166,7 @@ export const projects: Project[] = [
     category: "Payment Gateway",
     status: "Live",
     tags: ["Pembayaran QRIS", "REST API", "Webhook", "Dasbor Merchant"],
-    image: "/projects/lydev-pay.jpg",
+    image: "/projects/lydev-pay.webp",
     href: "https://pay.lydev.id/",
   },
   {
@@ -181,7 +182,7 @@ export const projects: Project[] = [
       "Absensi Barcode",
       "Pendaftaran",
     ],
-    image: "/projects/exisel-web-id.png",
+    image: "/projects/exisel-web-id.webp",
     href: "https://exisel.web.id/",
   },
   {
@@ -197,7 +198,7 @@ export const projects: Project[] = [
       "Kotak Masuk Terima Saja",
       "Kedaluwarsa Otomatis",
     ],
-    image: "/projects/mailtemps-space.png",
+    image: "/projects/mailtemps-space.webp",
     href: "https://mailtemps.space/",
   },
   {
@@ -213,7 +214,7 @@ export const projects: Project[] = [
       "E-book",
       "Kuis Nilai Otomatis",
     ],
-    image: "/projects/web-mapel-namsel.png",
+    image: "/projects/web-mapel-namsel.webp",
     href: "https://web-mapel-namsel.vercel.app/",
   },
   {
@@ -267,7 +268,7 @@ export const experiences: Experience[] = [
     period: "2025 - Sekarang",
     title: "Siswa SIJA",
     organization: "SMKN 69 Jakarta",
-    logo: "/logos/smkn-69-jakarta.png",
+    logo: "/logos/smkn-69-jakarta.webp",
     logoAlt: "Logo SMK Negeri 69 Jakarta",
     href: "/experience/smkn-69-jakarta",
     description:
@@ -310,11 +311,11 @@ export const experiences: Experience[] = [
   {
     period: "2026",
     title: "Jalur Belajar AI & Data",
-    organization: "Dicoding · Microsoft · AWS · IOE",
+    organization: "Dicoding · Microsoft · IOE · Coursera",
     description:
       "Jalur belajar terstruktur yang mencakup Python, machine learning, cloud, data science, dan generative AI.",
     highlights: [
-      "Menyelesaikan enam kredensial pelatihan",
+      "Menyelesaikan tujuh kredensial Dicoding, termasuk materi Microsoft Fabric dan Microsoft Azure",
       "Menerapkan pembelajaran melalui notebook dan proyek mandiri",
     ],
   },
@@ -322,13 +323,24 @@ export const experiences: Experience[] = [
 
 export const certificates: Certificate[] = [
   {
+    slug: "ai-fundamentals-coursera",
+    title: "AI Fundamentals",
+    issuer: "Google · Coursera",
+    issuedAt: "6 Desember 2026",
+    credential: "O19SQNNJQR1Y",
+    category: "AI & Data",
+    image: "/certificates/ai-fundamentals-coursera-preview.webp",
+    file: "/certificates/ai-fundamentals-coursera.pdf",
+    verifyUrl: "https://coursera.org/verify/O19SQNNJQR1Y",
+  },
+  {
     slug: "network-architecture-fundamentals-coursera",
     title: "Network Architecture Fundamentals",
     issuer: "Cisco Learning and Certifications · Coursera",
     issuedAt: "6 Desember 2026",
     credential: "MUPPTXSP0BCP",
-    category: "Cloud",
-    image: "/certificates/network-architecture-fundamentals-coursera-preview.png",
+    category: "Jaringan",
+    image: "/certificates/network-architecture-fundamentals-coursera-preview.webp",
     file: "/certificates/network-architecture-fundamentals-coursera.pdf",
     verifyUrl: "https://coursera.org/verify/MUPPTXSP0BCP",
   },
@@ -340,7 +352,7 @@ export const certificates: Certificate[] = [
     issuedAt: "30 September 2026",
     credential: "PREZKU5OM6",
     category: "AI & Data",
-    image: "/certificates/microsoft-elevate-skill-sprint-preview.png",
+    image: "/certificates/microsoft-elevate-skill-sprint-preview.webp",
     file: "/certificates/microsoft-elevate-skill-sprint.pdf",
     verifyUrl: "https://www.dicoding.com/elevate/certificates/PREZKU5OM6",
   },
@@ -351,7 +363,7 @@ export const certificates: Certificate[] = [
     issuedAt: "30 September 2026",
     credential: "4bQE4C3nFg",
     category: "AI & Data",
-    image: "/certificates/berinovasi-dengan-ai-plan-kemenpora-preview.png",
+    image: "/certificates/berinovasi-dengan-ai-plan-kemenpora-preview.webp",
     file: "/certificates/berinovasi-dengan-ai-plan-kemenpora.pdf",
     verifyUrl:
       "https://lms.kitakerja.id/mod/customcert/verify_certificate.php?code=4bQE4C3nFg&qrcode=1",
@@ -362,7 +374,7 @@ export const certificates: Certificate[] = [
     issuer: "Universitas Mikroskil · Bitsmikro",
     issuedAt: "2026",
     category: "AI & Data",
-    image: "/certificates/sertifikat-haqqiannazili-preview.png",
+    image: "/certificates/sertifikat-haqqiannazili-preview.webp",
     file: "/certificates/sertifikat-haqqiannazili.pdf",
   },
   {
@@ -371,7 +383,7 @@ export const certificates: Certificate[] = [
     issuer: "ASEAN Foundation · LinkedIn",
     issuedAt: "22 September 2026",
     category: "AI & Data",
-    image: "/certificates/ai-career-readiness-asean-foundation.png",
+    image: "/certificates/ai-career-readiness-asean-foundation.webp",
   },
   {
     slug: "mooc-pelatihan-uiux-bkpm",
@@ -379,8 +391,8 @@ export const certificates: Certificate[] = [
     issuer: "Kementerian Investasi dan Hilirisasi · BKPM",
     issuedAt: "16 September 2026",
     credential: "8253/MOOC/KEMINVESHIL-BKPM/2026",
-    category: "Programming",
-    image: "/certificates/mooc-pelatihan-uiux-bkpm-preview.png",
+    category: "Desain",
+    image: "/certificates/mooc-pelatihan-uiux-bkpm-preview.webp",
     file: "/certificates/mooc-pelatihan-uiux-bkpm.pdf",
   },
   {
@@ -389,9 +401,9 @@ export const certificates: Certificate[] = [
     issuer: "Digital Talent Scholarship · Komdigi",
     issuedAt: "13 September 2026",
     credential: "21212087840-13507/DTA/BLSDM.Komdigi/2026",
-    category: "Cloud",
+    category: "Jaringan",
     image:
-      "/certificates/fundamental-associate-network-administrator-dta-preview.png",
+      "/certificates/fundamental-associate-network-administrator-dta-preview.webp",
     file: "/certificates/fundamental-associate-network-administrator-dta.pdf",
   },
   {
@@ -399,8 +411,8 @@ export const certificates: Certificate[] = [
     title: "Graphic Design & UI/UX Series (Online Event)",
     issuer: "Komunitas Desain & UI/UX",
     issuedAt: "26-27 Agustus 2026",
-    category: "Programming",
-    image: "/certificates/graphic-design-uiux-series-preview.png",
+    category: "Desain",
+    image: "/certificates/graphic-design-uiux-series-preview.webp",
     file: "/certificates/graphic-design-uiux-series.pdf",
   },
   {
@@ -409,7 +421,7 @@ export const certificates: Certificate[] = [
     issuer: "ASEAN Foundation",
     issuedAt: "12 Agustus 2026",
     category: "AI & Data",
-    image: "/certificates/ai-ready-asean-youth-preview.png",
+    image: "/certificates/ai-ready-asean-youth-preview.webp",
     file: "/certificates/ai-ready-asean-youth.pdf",
   },
   {
@@ -419,7 +431,7 @@ export const certificates: Certificate[] = [
     issuedAt: "25 Juli 2026",
     credential: "RVZK0V27NZD5",
     category: "AI & Data",
-    image: "/certificates/genai-azure-dicoding-preview.png",
+    image: "/certificates/genai-azure-dicoding-preview.webp",
     file: "/certificates/genai-azure-dicoding.pdf",
     verifyUrl: "https://www.dicoding.com/certificates/RVZK0V27NZD5",
   },
@@ -430,7 +442,7 @@ export const certificates: Certificate[] = [
     issuedAt: "24 Juli 2026",
     credential: "KEXLQOJRRPG2",
     category: "AI & Data",
-    image: "/certificates/data-science-fabric-dicoding-preview.png",
+    image: "/certificates/data-science-fabric-dicoding-preview.webp",
     file: "/certificates/data-science-fabric-dicoding.pdf",
     verifyUrl: "https://www.dicoding.com/certificates/KEXLQOJRRPG2",
   },
@@ -441,7 +453,7 @@ export const certificates: Certificate[] = [
     issuedAt: "17 Juli 2026",
     credential: "N9ZON8KM8XG5",
     category: "AI & Data",
-    image: "/certificates/machine-learning-dicoding-preview.png",
+    image: "/certificates/machine-learning-dicoding-preview.webp",
     file: "/certificates/machine-learning-dicoding.pdf",
     verifyUrl: "https://www.dicoding.com/certificates/N9ZON8KM8XG5",
   },
@@ -452,7 +464,7 @@ export const certificates: Certificate[] = [
     issuedAt: "15 Juli 2026",
     credential: "72ZDJGR0JZYW",
     category: "Programming",
-    image: "/certificates/python-dicoding-preview.png",
+    image: "/certificates/python-dicoding-preview.webp",
     file: "/certificates/python-dicoding.pdf",
     verifyUrl: "https://www.dicoding.com/certificates/72ZDJGR0JZYW",
   },
@@ -462,7 +474,7 @@ export const certificates: Certificate[] = [
     issuer: "IOE · Microsoft",
     issuedAt: "13 Juli 2026",
     category: "AI & Data",
-    image: "/certificates/ai-fluency-ioe-microsoft.png",
+    image: "/certificates/ai-fluency-ioe-microsoft.webp",
   },
   {
     slug: "cloud-genai-aws",
@@ -471,7 +483,7 @@ export const certificates: Certificate[] = [
     issuedAt: "10 Juli 2026",
     credential: "98XW0MVG0XM3",
     category: "Cloud",
-    image: "/certificates/cloud-genai-aws-dicoding-preview.png",
+    image: "/certificates/cloud-genai-aws-dicoding-preview.webp",
     file: "/certificates/cloud-genai-aws-dicoding.pdf",
     verifyUrl: "https://www.dicoding.com/certificates/98XW0MVG0XM3",
   },
@@ -482,8 +494,38 @@ export const certificates: Certificate[] = [
     issuedAt: "10 Juli 2026",
     credential: "JLX1VOW0JZ72",
     category: "Programming",
-    image: "/certificates/spec-driven-development-kiro-dicoding-preview.png",
+    image: "/certificates/spec-driven-development-kiro-dicoding-preview.webp",
     file: "/certificates/spec-driven-development-kiro-dicoding.pdf",
     verifyUrl: "https://www.dicoding.com/certificates/JLX1VOW0JZ72",
   },
 ];
+
+/**
+ * Lembaga penerbit yang dapat diverifikasi untuk setiap kredensial.
+ * Dipakai sebagai `recognizedBy` pada structured data agar nama program
+ * (misalnya Microsoft Elevate) tidak disebut sebagai organisasi penerbit.
+ * Kredensial tanpa entri di sini tidak mencantumkan `recognizedBy`.
+ */
+export const certificateIssuerOrgs: Record<string, string[]> = {
+  "ai-fundamentals-coursera": ["Google", "Coursera"],
+  "network-architecture-fundamentals-coursera": ["Cisco", "Coursera"],
+  "microsoft-elevate-skill-sprint": ["Microsoft", "Dicoding Indonesia"],
+  "berinovasi-dengan-ai-plan-kemenpora": [
+    "Yayasan Plan International Indonesia",
+    "Kementerian Pemuda dan Olahraga Republik Indonesia",
+  ],
+  "bitsmikro-innovative-vibecode": ["Universitas Mikroskil"],
+  "ai-career-readiness-asean-foundation": ["ASEAN Foundation"],
+  "mooc-pelatihan-uiux-bkpm": ["Kementerian Investasi dan Hilirisasi/BKPM"],
+  "fundamental-associate-network-administrator-dta": [
+    "Kementerian Komunikasi dan Digital Republik Indonesia",
+  ],
+  "ai-ready-asean-youth": ["ASEAN Foundation"],
+  "genai-azure": ["Dicoding Indonesia"],
+  "data-science-fabric": ["Dicoding Indonesia"],
+  "machine-learning": ["Dicoding Indonesia"],
+  python: ["Dicoding Indonesia"],
+  "ai-fluency": ["Microsoft"],
+  "cloud-genai-aws": ["Dicoding Indonesia"],
+  "spec-driven-development-kiro": ["Dicoding Indonesia"],
+};

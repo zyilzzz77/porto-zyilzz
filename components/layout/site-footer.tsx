@@ -39,6 +39,12 @@ export function SiteFooter() {
           <Link href="/projects" className="hover:text-[var(--text)]">
             Proyek
           </Link>
+          <Link href="/creative" className="hover:text-[var(--text)]">
+            Kreatif
+          </Link>
+          <Link href="/experience" className="hover:text-[var(--text)]">
+            Perjalanan
+          </Link>
           <Link href="/certificates" className="hover:text-[var(--text)]">
             Sertifikat
           </Link>

@@ -48,13 +48,14 @@ export const metadata: Metadata = {
   twitter: pageTwitter({
     title: "Haqqi AnnaZili | IT Support & Web Developer di Jakarta",
     description:
-      "IT support yang serba bisa, dengan pengalaman membangun produk web dan bereksperimen dengan AI.",
+      "IT support dan pengembang web di Jakarta dengan pengalaman membangun produk web berbasis Next.js serta eksplorasi AI.",
   }),
 };
 
 export default function Home() {
   const { siteRoot, personId, profilePageId, websiteId } = schemaIds();
   const featuredProjects = projects.slice(0, 3);
+  const liveProjects = projects.filter((project) => project.status === "Live");
   const profilePageJsonLd = {
     "@context": "https://schema.org",
     "@type": ["WebPage", "ProfilePage"],
@@ -81,9 +82,13 @@ export default function Home() {
     itemListElement: featuredProjects.map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: project.title,
-      description: project.description,
-      ...(project.href ? { url: project.href } : {}),
+      item: {
+        "@type": "CreativeWork",
+        name: project.title,
+        description: project.description,
+        ...(project.href ? { url: project.href } : {}),
+        creator: { "@id": personId },
+      },
     })),
   };
 
@@ -100,10 +105,10 @@ export default function Home() {
             data-scroll-reveal
             aria-label={`GitHub ${profile.github.handle}`}
           >
-            {/* Public GitHub avatar is served directly to avoid image proxy issues. */}
+            {/* Foto profil disajikan dari aset lokal agar tidak bergantung pada GitHub. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="https://github.com/zyilzzz77.png?size=200"
+              src="/profile.webp"
               alt="Foto profil Haqqi AnnaZili"
               width={120}
               height={120}
@@ -120,9 +125,10 @@ export default function Home() {
             Haqqi AnnaZili adalah IT support dan web developer di Jakarta,
             Indonesia. Ia siswa konsentrasi keahlian SIJA (Sistem Informasi
             Jaringan dan Aplikasi) di SMK Negeri 69 Jakarta sejak 2025 dan telah
-            membangun {projects.length} proyek web, termasuk pay.lydev.id dan
-            exisel.web.id. Fokusnya IT support, jaringan komputer, dan
-            pengembangan web.
+            membangun {projects.length} proyek web, {liveProjects.length} di
+            antaranya berstatus aktif dan dapat dicoba langsung, termasuk
+            exisel.web.id dan mailtemps.space. Fokusnya IT support, jaringan
+            komputer, dan pengembangan web.
           </p>
 
           <div className="mt-5 flex flex-wrap gap-3" data-scroll-reveal>
@@ -200,7 +206,7 @@ export default function Home() {
         <div className="content-wrap">
           <SectionHeading
             eyebrow="Proyek pilihan"
-            title="Produk yang pernah saya bangun."
+            title="Proyek web: media pembelajaran, QRIS, dan platform sekolah."
             description="Tiga proyek yang paling sering saya kembangkan kembali: media pembelajaran sejarah berbasis permainan, payment gateway QRIS, dan platform ekstrakurikuler sekolah."
             action={{ href: "/projects", label: "Semua proyek" }}
           />
@@ -219,8 +225,8 @@ export default function Home() {
         <div className="content-wrap">
           <SectionHeading
             eyebrow="Tentang"
-            title="Menangani masalah, lalu membangun solusinya."
-            description="Saya menempuh program empat tahun di konsentrasi SIJA SMKN 69 Jakarta, mulai 2025. Sebagian besar pengetahuan saya tentang perangkat, jaringan, dan sistem berasal dari penanganan masalah nyata, bukan hanya dari buku."
+            title="IT support dan pengembangan web di Jakarta."
+            description="Saya menempuh program empat tahun di konsentrasi SIJA SMKN 69 Jakarta, mulai 2025. Sebagian besar pengetahuan saya tentang perangkat, jaringan, dan sistem berasal dari penanganan masalah nyata di sekolah dan proyek mandiri."
           />
           <div
             className="mt-8 grid gap-4 md:grid-cols-3"
@@ -293,8 +299,8 @@ export default function Home() {
         <div className="content-wrap">
           <SectionHeading
             eyebrow="Karya visual"
-            title="Fotografi & editing."
-            description="Dokumentasi kegiatan sekolah, potret siswa, dan fotografi jalanan Jakarta. Beberapa karya menampilkan versi asli dan hasil editingnya."
+            title="Fotografi dan penyuntingan di Jakarta."
+            description="Dokumentasi kegiatan sekolah, potret siswa, dan fotografi jalanan Jakarta. Beberapa karya menampilkan versi asli dan hasil penyuntingannya."
             action={{ href: "/creative", label: "Lihat karya visual" }}
           />
           <div className="creative-grid mt-10" data-scroll-reveal-stagger>
@@ -309,7 +315,7 @@ export default function Home() {
         <div className="content-wrap">
           <SectionHeading
             eyebrow="Perjalanan"
-            title="Belajar dengan cara membangun."
+            title="Perjalanan pendidikan di SMKN 69 Jakarta."
             description="Setiap tahap mengubah cara saya memandang masalah: dari baris kode, cara sistem bekerja, hingga dampaknya bagi pengguna."
             action={{ href: "/experience", label: "Lihat perjalanan" }}
           />
@@ -330,7 +336,7 @@ export default function Home() {
         <div className="content-wrap">
           <SectionHeading
             eyebrow="Sertifikat"
-            title="Pembelajaran yang tervalidasi."
+            title="Sertifikat pelatihan dan kredensial terverifikasi."
             description={`${certificates.filter((certificate) => certificate.verifyUrl).length} dari ${certificates.length} sertifikat memiliki tautan verifikasi penerbit, mulai dari pemrograman dan cloud hingga machine learning dan generative AI.`}
             action={{ href: "/certificates", label: "Semua sertifikat" }}
           />

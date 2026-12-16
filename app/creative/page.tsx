@@ -17,7 +17,7 @@ const creativeFaqs = [
   {
     question: "Apa saja yang termasuk dalam layanan editing foto dan video?",
     answer:
-      "Editing mencakup seleksi berkas, perbaikan warna dan pencahayaan untuk foto, serta penyusunan klip, pemotongan timeline, dan perapian hasil akhir untuk video. Hasil dikirim sebagai berkas atau dipublikasikan melalui Instagram.",
+      "Editing mencakup seleksi berkas, perbaikan warna dan pencahayaan untuk foto, serta penyusunan klip, pemotongan linimasa, dan perapian hasil akhir untuk video. Hasil dikirim sebagai berkas atau dipublikasikan melalui Instagram.",
   },
   {
     question: "Di mana biasanya pengambilan foto dilakukan?",
@@ -25,9 +25,9 @@ const creativeFaqs = [
       "Sebagian besar di SMKN 69 Jakarta, Cakung, Jakarta Timur. Untuk lokasi lain di Jakarta, jadwal dan kebutuhan teknis dibicarakan terlebih dahulu.",
   },
   {
-    question: "Alat apa yang dipakai untuk memotret dan mengedit?",
+    question: "Alat apa yang digunakan untuk memotret dan menyunting?",
     answer:
-      "Kamera untuk pengambilan gambar, Lightroom untuk editing foto, dan CapCut untuk editing video. Hasil editing juga saya unggah ke Instagram @zlyzyzz.",
+      "Kamera untuk pengambilan gambar, Lightroom untuk penyuntingan foto, dan CapCut untuk penyuntingan video. Hasil penyuntingan juga saya unggah ke Instagram @zlyzyzz.",
   },
 ];
 
@@ -52,13 +52,13 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph({
     title: "Fotografi & Editing Haqqi AnnaZili di Jakarta",
     description:
-      "Dokumentasi kegiatan dan keseharian di SMKN 69 Jakarta, plus hasil editing foto dan video yang dipublikasikan di Instagram.",
+      "Dokumentasi kegiatan dan keseharian di SMKN 69 Jakarta, serta hasil penyuntingan foto dan video yang dipublikasikan di Instagram.",
     url: "/creative",
     images: [
       {
-        url: "/creative/creative-banner.jpg",
-        width: 2000,
-        height: 1122,
+        url: "/creative/creative-banner-og.jpg",
+        width: 1200,
+        height: 628,
         type: "image/jpeg",
         alt: "Tangan mengetik di keyboard laptop dengan lampu latar ungu",
       },
@@ -67,8 +67,8 @@ export const metadata: Metadata = {
   twitter: pageTwitter({
     title: "Fotografi & Editing Haqqi AnnaZili di Jakarta",
     description:
-      "Dokumentasi kegiatan SMKN 69 Jakarta dan hasil editing foto serta video Haqqi AnnaZili.",
-    images: ["/creative/creative-banner.jpg"],
+      "Dokumentasi kegiatan SMKN 69 Jakarta dan hasil penyuntingan foto serta video Haqqi AnnaZili.",
+    images: ["/creative/creative-banner-og.jpg"],
   }),
 };
 
@@ -77,6 +77,26 @@ export default function CreativePage() {
   const pageUrl = new URL("/creative", siteUrl).toString();
   const personId = new URL("/#person", siteUrl).toString();
   const websiteId = new URL("/#website", siteUrl).toString();
+  const placeId = (name: string) =>
+    `${pageUrl}#place-${name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "")}`;
+  const placeJsonLd = [...new Set(creativeWorks.map((work) => work.location))]
+    .map((name) => ({
+      "@context": "https://schema.org",
+      "@type": "Place",
+      "@id": placeId(name),
+      name,
+      ...(/jakarta/i.test(name)
+        ? {
+            containedInPlace: {
+              "@type": "City",
+              name: "Jakarta",
+            },
+          }
+        : {}),
+    }));
   const imageObjects = creativeWorks.flatMap((work) =>
     work.images.map((image, imageIndex) => {
       const imageUrl = new URL(image.src, siteUrl).toString();
@@ -104,15 +124,10 @@ export default function CreativePage() {
         creator: { "@id": personId },
         copyrightHolder: { "@id": personId },
         creditText: "Haqqi AnnaZili",
-        locationCreated: {
-          "@type": "Place",
-          name: work.location,
-        },
+        locationCreated: { "@id": placeId(work.location) },
         keywords: [
-          work.category,
+          work.category === "Photography" ? "fotografi" : "penyuntingan",
           work.location,
-          work.year,
-          "Haqqi AnnaZili",
         ].join(", "),
       };
     }),
@@ -156,7 +171,6 @@ export default function CreativePage() {
       "@type": "ImageGallery",
       "@id": pageUrl + "#gallery",
       name: "Galeri fotografi dan editing Haqqi AnnaZili",
-      numberOfItems: imageObjects.length,
       image: imageObjects,
     },
     hasPart: imageObjects.map((image) => ({ "@id": image["@id"] })),
@@ -183,12 +197,18 @@ export default function CreativePage() {
       "@type": "ServiceChannel",
       serviceUrl: new URL("/contact", siteUrl).toString(),
     },
-    inLanguage: "id-ID",
   };
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": pageUrl + "#faq",
+    url: pageUrl,
+    name: "Pertanyaan umum tentang layanan fotografi dan penyuntingan",
+    inLanguage: "id-ID",
+    dateModified: getContentUpdatedAt().toISOString(),
+    isPartOf: {
+      "@id": websiteId,
+    },
     mainEntity: creativeFaqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -207,6 +227,7 @@ export default function CreativePage() {
           collectionJsonLd,
           serviceJsonLd,
           faqJsonLd,
+          ...placeJsonLd,
         ]}
       />
 
@@ -231,7 +252,8 @@ export default function CreativePage() {
               Kreatif / Arsip visual
             </p>
             <h1 className="creative-hero-title mt-5 max-w-4xl text-balance text-5xl font-semibold tracking-[-0.055em] sm:text-7xl">
-              Fotografi dan editing, dari sekolah hingga jalanan.
+              Fotografi dan penyuntingan di Jakarta, dari sekolah hingga
+              jalanan.
             </h1>
             <p className="creative-hero-description mt-6 max-w-2xl text-lg leading-8">
               Saya mendokumentasikan kegiatan sekolah, potret siswa, dan
@@ -330,7 +352,7 @@ export default function CreativePage() {
               <li>
                 <span>01</span>
                 <div>
-                  <h3>Brief &amp; rencana</h3>
+                  <h3>Perencanaan dan ringkasan acara</h3>
                   <p>
                     Menentukan momen, lokasi, dan sudut pengambilan sebelum
                     acara dimulai.
@@ -384,7 +406,7 @@ export default function CreativePage() {
                 id="creative-faq-title"
                 className="mt-4 max-w-2xl text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-5xl"
               >
-                Tentang karya dan layanan creative.
+                Tentang karya dan layanan kreatif.
               </h2>
             </div>
             <div className="creative-faq-list">

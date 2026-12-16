@@ -1,4 +1,10 @@
-import { certificates, hardSkills, profile } from "@/data/portfolio";
+import type { Certificate } from "@/types";
+import {
+  certificateIssuerOrgs,
+  certificates,
+  hardSkills,
+  profile,
+} from "@/data/portfolio";
 import { getSiteUrl } from "@/lib/site-url";
 
 export function schemaIds() {
@@ -15,13 +21,44 @@ export function schemaIds() {
   };
 }
 
+/**
+ * Satu pembangun untuk entitas kredensial agar `@id` yang sama tidak
+ * dideklarasikan dua kali dengan data penerbit yang berbeda.
+ */
+export function credentialJsonLd(certificate: Certificate) {
+  const { siteRoot } = schemaIds();
+  const organizations = certificateIssuerOrgs[certificate.slug] ?? [];
+
+  return {
+    "@type": "EducationalOccupationalCredential",
+    "@id": `${siteRoot}/certificates#${certificate.slug}`,
+    name: certificate.title,
+    ...(certificate.credential
+      ? {
+          identifier: {
+            "@type": "PropertyValue",
+            propertyID: "Credential ID",
+            value: certificate.credential,
+          },
+        }
+      : {}),
+    ...(certificate.verifyUrl ? { url: certificate.verifyUrl } : {}),
+    credentialCategory: "certificate",
+    ...(organizations.length > 0
+      ? {
+          recognizedBy: organizations.map((name) => ({
+            "@type": "Organization",
+            name,
+          })),
+        }
+      : {}),
+  };
+}
+
 export function personJsonLd(): Record<string, unknown> {
-  const { personId, profilePageId, schoolId, siteRoot } = schemaIds();
+  const { personId, schoolId, siteRoot } = schemaIds();
   const award = certificates.find((certificate) =>
     certificate.title.startsWith("Champion Award"),
-  );
-  const credentials = certificates.filter(
-    (certificate) => certificate.verifyUrl,
   );
 
   return {
@@ -31,17 +68,15 @@ export function personJsonLd(): Record<string, unknown> {
     name: profile.name,
     alternateName: profile.alternateNames,
     url: siteRoot,
-    mainEntityOfPage: { "@id": profilePageId },
     image: {
       "@type": "ImageObject",
-      url: "https://github.com/zyilzzz77.png?size=460",
-      width: 460,
-      height: 460,
+      url: `${siteRoot}/profile.webp`,
+      width: 160,
+      height: 160,
       caption: "Foto profil Haqqi AnnaZili",
     },
     jobTitle: profile.role,
-    description:
-      "Haqqi AnnaZili adalah siswa SIJA di SMKN 69 Jakarta yang bergerak di IT support dan membangun produk web.",
+    description: profile.bio,
     sameAs: [profile.github.url, profile.instagram.url],
     email: profile.email,
     address: {
@@ -53,27 +88,8 @@ export function personJsonLd(): Record<string, unknown> {
     knowsLanguage: ["id"],
     knowsAbout: [...hardSkills, "Next.js", "React"],
     ...(award
-      ? {
-          award: {
-            "@type": "Award",
-            name: award.title,
-            awardedBy: {
-              "@type": "Organization",
-              name: award.issuer.split(" · ")[0],
-            },
-          },
-        }
+      ? { award: `${award.title} — ${award.issuer} (${award.issuedAt})` }
       : {}),
-    hasCredential: credentials.map((certificate) => ({
-      "@type": "EducationalOccupationalCredential",
-      "@id": `${siteRoot}/certificates#${certificate.slug}`,
-      name: certificate.title,
-      url: certificate.verifyUrl,
-      credentialCategory: "certificate",
-      recognizedBy: {
-        "@type": "Organization",
-        name: certificate.issuer.split(" · ")[0],
-      },
-    })),
+    hasCredential: certificates.map(credentialJsonLd),
   };
 }

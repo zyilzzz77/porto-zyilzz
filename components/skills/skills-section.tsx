@@ -50,7 +50,7 @@ export function SkillsSection() {
       <div className="content-wrap">
         <SectionHeading
           eyebrow="Keahlian"
-          title="Kemampuan teknis dan cara saya bekerja."
+          title="Keahlian teknis: web, jaringan komputer, dan AI."
           description="Kemampuan teknis saya asah melalui proyek sekolah dan proyek pribadi. Kemampuan interpersonal saya latih saat mengerjakan keduanya dalam tim."
         />
 

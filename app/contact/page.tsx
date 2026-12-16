@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { profile } from "@/data/portfolio";
+import { getContentUpdatedAt } from "@/lib/content-meta";
 import { pageOpenGraph, pageTwitter } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Kontak & Kolaborasi Proyek",
   description:
-    "Hubungi Haqqi AnnaZili melalui email atau WhatsApp untuk kolaborasi proyek, pertanyaan teknis, atau peluang kerja.",
+    "Hubungi Haqqi AnnaZili melalui email atau WhatsApp untuk kolaborasi proyek web, pertanyaan teknis, dokumentasi kegiatan, atau peluang kerja di Jakarta.",
   alternates: {
     canonical: "/contact",
   },
@@ -54,6 +56,7 @@ export default function ContactPage() {
     description:
       "Halaman kontak resmi Haqqi AnnaZili untuk kolaborasi proyek, pertanyaan teknis, dan peluang kerja.",
     inLanguage: "id-ID",
+    dateModified: getContentUpdatedAt().toISOString(),
     isPartOf: {
       "@id": new URL("/#website", siteUrl).toString(),
     },
@@ -77,8 +80,8 @@ export default function ContactPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
             Untuk kolaborasi proyek, pertanyaan teknis, atau tawaran kerja.
-            Email saya periksa setiap hari, sedangkan WhatsApp untuk keperluan
-            mendesak.
+            Email merupakan saluran utama, sedangkan WhatsApp digunakan untuk
+            keperluan mendesak.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
@@ -123,12 +126,46 @@ export default function ContactPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 inline-block text-base font-semibold hover:text-[#25d366] sm:text-lg"
+                className="mt-2 inline-block text-base font-semibold hover:text-[var(--accent)] sm:text-lg"
               >
                 {profile.whatsapp.display}
               </a>
             </div>
           </div>
+        </div>
+
+        <div className="mt-14 grid gap-10 sm:grid-cols-2" data-scroll-reveal>
+          <article>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
+              Cara menghubungi saya
+            </h2>
+            <p className="mt-4 leading-8 text-[var(--muted)]">
+              Email {profile.email} merupakan saluran utama untuk penawaran
+              kerja, permintaan kolaborasi proyek web, dan pertanyaan teknis.
+              WhatsApp digunakan untuk keperluan yang membutuhkan balasan cepat.
+              Sertakan ringkasan kebutuhan, tenggat, dan tautan referensi agar
+              tanggapan dapat disiapkan dengan tepat.
+            </p>
+          </article>
+          <article>
+            <h2 className="text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">
+              Jenis permintaan yang saya terima
+            </h2>
+            <p className="mt-4 leading-8 text-[var(--muted)]">
+              Pengembangan antarmuka dan situs web dengan Next.js serta
+              TypeScript, dukungan teknis perangkat dan jaringan di lingkungan
+              sekolah, dokumentasi foto kegiatan, serta penyuntingan foto dan
+              video di Jakarta. Rincian pekerjaan yang sudah diselesaikan
+              tersedia pada{" "}
+              <Link
+                href="/projects"
+                className="font-semibold text-[var(--soft)] hover:text-[var(--text)]"
+              >
+                halaman proyek
+              </Link>
+              .
+            </p>
+          </article>
         </div>
       </div>
     </section>

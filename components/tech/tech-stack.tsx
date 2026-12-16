@@ -62,7 +62,7 @@ function CapCutIcon({ className }: SkillIconProps) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className={className}
-      src="/logos/capcut.png"
+      src="/logos/capcut.webp"
       alt=""
       width={28}
       height={28}

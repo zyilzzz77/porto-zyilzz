@@ -12,13 +12,15 @@ function ExperienceIdentity({ experience }: { experience: Experience }) {
     <div className="flex items-center gap-3">
       {experience.logo && (
         <span className="experience-logo">
-          {/* Use the original school logo without image optimization. */}
+          {/* Logo sekolah disajikan sebagai aset lokal berukuran kecil. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={experience.logo}
             alt={experience.logoAlt ?? experience.organization}
             width={44}
             height={56}
+            loading="lazy"
+            decoding="async"
           />
         </span>
       )}

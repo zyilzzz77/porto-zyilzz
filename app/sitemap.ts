@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
   const lastModified = getContentUpdatedAt();
   const creativeImages = [
-    "/creative/creative-banner.jpg",
+    "/creative/creative-banner.webp",
     ...creativeWorks.flatMap((work) => work.images.map((image) => image.src)),
   ].map((image) => new URL(image, siteUrl).toString());
   const projectImages = projects

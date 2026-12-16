@@ -4,12 +4,21 @@ import { useMemo, useState } from "react";
 import { CertificateCard } from "@/components/cards/certificate-card";
 import type { Certificate } from "@/types";
 
-const filters = ["Semua", "AI & Data", "Cloud", "Programming"] as const;
+const filters = [
+  "Semua",
+  "AI & Data",
+  "Cloud",
+  "Jaringan",
+  "Programming",
+  "Desain",
+] as const;
 const filterLabels: Record<(typeof filters)[number], string> = {
   Semua: "Semua",
   "AI & Data": "AI & Data",
   Cloud: "Cloud",
+  Jaringan: "Jaringan",
   Programming: "Pemrograman",
+  Desain: "Desain",
 };
 
 export function CertificateGallery({
